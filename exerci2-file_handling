@@ -1,0 +1,32 @@
+while True:
+    print("\nCommands:")
+    print("w - write (overwrite)")
+    print("a - append note")
+    print("r - read notes")
+    print("e - exit")
+
+    choice = input("Enter command: ")
+
+    if choice == "w":
+        note = input("Enter note: ")
+        with open("notes.txt", "w") as f:
+            f.write(note)
+
+    elif choice == "a":
+        note = input("Enter note: ")
+        with open("notes.txt", "a") as f:
+            f.write(note + "\n")
+
+    elif choice == "r":
+        try:
+            with open("notes.txt", "r") as f:
+                print("\nNotes:")
+                print(f.read())
+        except FileNotFoundError:
+            print("File not found.")
+
+    elif choice == "e":
+        break
+
+    else:
+        print("Invalid command.")
